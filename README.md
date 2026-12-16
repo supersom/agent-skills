@@ -36,7 +36,7 @@ moniker=$(cat "${transcript%.jsonl}.moniker" 2>/dev/null)
 
 - The transcript entry format is undocumented. A Claude Code update can break it; `/rename <title>` is the fallback.
 - Needs `python3`. The status line snippet above also needs `jq`.
-- Tried on Linux with Claude Code 2.1.350. macOS and Windows are untested.
+- Tried on Linux with Claude Code 2.1.350 and 2.1.351. macOS and Windows are untested.
 
 ## Uninstall
 

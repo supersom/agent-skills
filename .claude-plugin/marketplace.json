@@ -7,8 +7,8 @@
     {
       "name": "name-session",
       "source": "./",
-      "description": "Title the current Claude Code session from its conversation."
+      "description": "Name the current Claude Code session: a title for /resume and a short moniker for a status line."
     }
   ],
-  "description": "Title Claude Code sessions."
+  "description": "Name Claude Code sessions."
 }
