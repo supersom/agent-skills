@@ -1,6 +1,6 @@
 {
   "name": "name-session",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Title the current Claude Code session from its conversation, so it shows under that name in /resume.",
   "author": {
     "name": "supersom"
