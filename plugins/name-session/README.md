@@ -19,7 +19,14 @@ Claude Code:
 /plugin install name-session@supersom-skills
 ```
 
-Codex: copy `skills/name-session/` into `~/.codex/skills/`, then type `$name-session`.
+Codex:
+
+```
+codex plugin marketplace add supersom/agent-skills
+codex plugin add name-session@supersom-skills
+```
+
+Then type `$name-session`. Or copy `skills/name-session/` into `~/.codex/skills/`.
 
 ## Use
 
@@ -54,7 +61,7 @@ Codex:
 
 - Claude Code's transcript entry format is undocumented, and Codex's app server is marked experimental. An update to either can break this.
 - Needs `python3`. The status line snippet above also needs `jq`.
-- Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with `codex exec` on Codex 0.167.2, where the title and moniker were saved. An interactive Codex session, its approval prompt for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
+- Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with `codex exec` on Codex 0.167.2, where the title and moniker were saved. Installing the plugin in Codex was checked from a local folder and from this repo; running it after a marketplace install has not been tried. An interactive Codex session, its approval prompt for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
 
 ## Uninstall
 
