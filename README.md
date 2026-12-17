@@ -9,6 +9,6 @@ Skills for coding agents, one folder each under `plugins/`.
 ## Install in Claude Code
 
 ```
-/plugin marketplace add <path or git URL of this repo>
+/plugin marketplace add supersom/agent-skills
 /plugin install <skill>@supersom-skills
 ```

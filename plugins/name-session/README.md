@@ -15,7 +15,7 @@ The title is written only when the agent can base it on the conversation or you 
 Claude Code:
 
 ```
-/plugin marketplace add <path or git URL of the agent-skills repo>
+/plugin marketplace add supersom/agent-skills
 /plugin install name-session@supersom-skills
 ```
 
