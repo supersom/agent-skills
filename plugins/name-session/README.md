@@ -5,8 +5,8 @@ A Claude Code plugin that names the current session: a title for `/resume` and a
 ## Install
 
 ```
-/plugin marketplace add <path or git URL of this folder>
-/plugin install name-session@name-session
+/plugin marketplace add <path or git URL of the agent-skills repo>
+/plugin install name-session@supersom-skills
 ```
 
 ## Use
@@ -41,8 +41,8 @@ moniker=$(cat "${transcript%.jsonl}.moniker" 2>/dev/null)
 ## Uninstall
 
 ```
-/plugin uninstall name-session@name-session
-/plugin marketplace remove name-session
+/plugin uninstall name-session@supersom-skills
+/plugin marketplace remove supersom-skills
 ```
 
 Delete `session-title-backups/` if you no longer want the copies.
