@@ -1,0 +1,9 @@
+{
+  "name": "name-session",
+  "version": "0.2.1",
+  "description": "Name the current Claude Code session: a title for /resume and a short moniker for a status line.",
+  "author": {
+    "name": "supersom"
+  },
+  "license": "MIT"
+}
