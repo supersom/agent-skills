@@ -1,0 +1,12 @@
+{
+  "name": "supersom-skills",
+  "description": "Agent skills by supersom.",
+  "owner": { "name": "supersom" },
+  "plugins": [
+    {
+      "name": "name-session",
+      "source": "./plugins/name-session",
+      "description": "Name the current Claude Code session: a title for /resume and a short moniker for a status line."
+    }
+  ]
+}
