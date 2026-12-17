@@ -54,7 +54,7 @@ Codex:
 
 - Claude Code's transcript entry format is undocumented, and Codex's app server is marked experimental. An update to either can break this.
 - Needs `python3`. The status line snippet above also needs `jq`.
-- Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with Codex 0.167.2 using a stand-in model. In Codex, the sandbox approval for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
+- Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with `codex exec` on Codex 0.167.2, where the title and moniker were saved. An interactive Codex session, its approval prompt for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
 
 ## Uninstall
 
