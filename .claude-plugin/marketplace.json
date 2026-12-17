@@ -19,6 +19,11 @@
       "name": "continue-from-codex",
       "source": "./plugins/continue-from-codex",
       "description": "Recover context from earlier Codex CLI sessions on the current project."
+    },
+    {
+      "name": "session-recall",
+      "source": "./plugins/session-recall",
+      "description": "Recover context from earlier Claude Code sessions in the current project."
     }
   ]
 }

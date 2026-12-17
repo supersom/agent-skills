@@ -1,0 +1,7 @@
+{
+  "name": "session-recall",
+  "version": "0.1.0",
+  "description": "Recover context from earlier Claude Code sessions in the current project, so work can resume with real continuity.",
+  "author": { "name": "supersom" },
+  "license": "MIT"
+}
