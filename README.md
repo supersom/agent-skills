@@ -5,6 +5,7 @@ Skills for coding agents, one folder each under `plugins/`.
 | Skill | What it does | Works with |
 |---|---|---|
 | [name-session](plugins/name-session/) | Gives the current session a title and a short moniker | Claude Code, Codex |
+| [package-skill](plugins/package-skill/) | Packages a skill you built into a distributable plugin | Claude Code (steps for Codex checked, not run in it) |
 
 ## Install in Claude Code
 

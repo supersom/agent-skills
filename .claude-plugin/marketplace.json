@@ -1,12 +1,19 @@
 {
   "name": "supersom-skills",
   "description": "Agent skills by supersom.",
-  "owner": { "name": "supersom" },
+  "owner": {
+    "name": "supersom"
+  },
   "plugins": [
     {
       "name": "name-session",
       "source": "./plugins/name-session",
       "description": "Name the current coding agent session: a short moniker, and a title where the agent supports setting one (Claude Code, Codex)."
+    },
+    {
+      "name": "package-skill",
+      "source": "./plugins/package-skill",
+      "description": "Turn a skill built during a conversation into a distributable plugin for the agents you name."
     }
   ]
 }
