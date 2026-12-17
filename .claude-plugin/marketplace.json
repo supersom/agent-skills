@@ -24,6 +24,11 @@
       "name": "session-recall",
       "source": "./plugins/session-recall",
       "description": "Recover context from earlier Claude Code sessions in the current project."
+    },
+    {
+      "name": "archive-from-ubuntu",
+      "source": "./plugins/archive-from-ubuntu",
+      "description": "Move files from your home folder to a backup drive, verify by checksum and delete the originals after approval."
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "name": "archive-from-ubuntu",
+  "version": "0.1.0",
+  "description": "Move files from your home folder to a backup drive, verify the copy with checksums and delete the originals only after you approve, to free disk space.",
+  "author": { "name": "supersom" },
+  "license": "MIT"
+}
