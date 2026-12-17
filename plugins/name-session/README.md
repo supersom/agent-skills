@@ -1,13 +1,25 @@
 # name-session
 
-A Claude Code plugin that names the current session: a title for `/resume` and a short moniker for your status line.
+Names the current coding agent session: a short moniker, and a title for the agent's session list.
+
+| Agent | Title | Moniker |
+|---|---|---|
+| Claude Code | set | saved beside the transcript |
+| Codex | set | saved beside the session file; Codex does not display it |
+| Others | left unchanged; rename by hand if you stated one | suggested only |
+
+The title is written only when the agent can base it on the conversation or you state one, so automatic titling is otherwise left alone.
 
 ## Install
+
+Claude Code:
 
 ```
 /plugin marketplace add <path or git URL of the agent-skills repo>
 /plugin install name-session@supersom-skills
 ```
+
+Codex: copy `skills/name-session/` into `~/.codex/skills/`, then type `$name-session`.
 
 ## Use
 
@@ -28,15 +40,21 @@ moniker=$(cat "${transcript%.jsonl}.moniker" 2>/dev/null)
 
 ## Changes made on your machine
 
-- Appends `custom-title` and `agent-name` entries to the current session's transcript under your Claude config folder.
-- Writes the moniker to `<session-id>.moniker` beside that transcript.
-- Copies the whole transcript to `session-title-backups/` in that folder first. The copies hold everything said in the session and are not removed automatically.
+Claude Code:
+
+- When a title is set, appends `custom-title` and `agent-name` entries to the session's transcript, after copying the whole transcript to `session-title-backups/` in your config folder. The copies hold everything said in the session and are not removed automatically.
+- Writes the moniker to `<session-id>.moniker` beside the transcript.
+
+Codex:
+
+- When a title is set, starts `codex app-server` briefly and calls `thread/name/set`.
+- Writes the moniker to a `.moniker` file beside the session's rollout file.
 
 ## Limits
 
-- The transcript entry format is undocumented. A Claude Code update can break it; `/rename <title>` is the fallback.
+- Claude Code's transcript entry format is undocumented, and Codex's app server is marked experimental. An update to either can break this.
 - Needs `python3`. The status line snippet above also needs `jq`.
-- Tried on Linux with Claude Code 2.1.350 and 2.1.351. macOS and Windows are untested.
+- Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with Codex 0.167.2 using a stand-in model. In Codex, the sandbox approval for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
 
 ## Uninstall
 
@@ -45,7 +63,7 @@ moniker=$(cat "${transcript%.jsonl}.moniker" 2>/dev/null)
 /plugin marketplace remove supersom-skills
 ```
 
-Delete `session-title-backups/` if you no longer want the copies.
+For Codex, delete `~/.codex/skills/name-session/`. Delete `session-title-backups/` if you no longer want the copies.
 
 ## Tests
 

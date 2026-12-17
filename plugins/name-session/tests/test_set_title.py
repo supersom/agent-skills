@@ -23,7 +23,8 @@ class SetTitle(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", str(SCRIPT), *args], env=env, capture_output=True, text=True)
 
     def test_appends_title_and_keeps_backup(self):
-        self.assertEqual(self.run_script('a "quoted"\ntitle', "My_Short  Name!").returncode, 0)
+        result = self.run_script("--agent", "claude", "--moniker", "My_Short  Name!", "--title", 'a "quoted"\ntitle')
+        self.assertEqual(result.returncode, 0, result.stderr)
         lines = [json.loads(line) for line in self.transcript.read_text().splitlines()]
         self.assertEqual(lines[0], {"type": "user"})
         self.assertEqual(lines[1]["customTitle"], 'a "quoted" title')
@@ -31,9 +32,16 @@ class SetTitle(unittest.TestCase):
         self.assertEqual(self.transcript.with_suffix(".moniker").read_text(), "my-short-name\n")
         self.assertEqual((self.home / "session-title-backups/abc.jsonl").read_text(), '{"type":"user"}\n')
 
+    def test_moniker_alone_leaves_the_transcript_alone(self):
+        result = self.run_script("--agent", "claude", "--moniker", "m")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.transcript.read_text(), '{"type":"user"}\n')
+        self.assertEqual(self.transcript.with_suffix(".moniker").read_text(), "m\n")
+
     def test_refuses_without_changing_anything(self):
-        for args, session in (((" ", "m"), "abc"), (("t", "!"), "abc"), (("t", "m"), ""), (("t", "m"), "missing")):
-            self.assertNotEqual(self.run_script(*args, session=session).returncode, 0)
+        for moniker, session in (("!", "abc"), ("m", ""), ("m", "missing")):
+            result = self.run_script("--agent", "claude", "--moniker", moniker, "--title", "t", session=session)
+            self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.transcript.read_text(), '{"type":"user"}\n')
         self.assertFalse(self.transcript.with_suffix(".moniker").exists())
 

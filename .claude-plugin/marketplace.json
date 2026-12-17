@@ -6,7 +6,7 @@
     {
       "name": "name-session",
       "source": "./plugins/name-session",
-      "description": "Name the current Claude Code session: a title for /resume and a short moniker for a status line."
+      "description": "Name the current coding agent session: a short moniker, and a title where the agent supports setting one (Claude Code, Codex)."
     }
   ]
 }
