@@ -60,6 +60,7 @@ Codex:
 ## Limits
 
 - Claude Code's transcript entry format is undocumented, and Codex's app server is marked experimental. An update to either can break this.
+- In Claude Code, the name shown on the input box's top border (the session's agent name) is state held by the running app. The script writes the new name into the transcript, but a live session can write its old name back, so the border may keep showing it until you restart or resume. The title in `/resume` and the moniker in the status line do change. To change the border label of a live session, type `/rename <name>` yourself. This was seen once, and the cause is inferred from the transcript, not confirmed.
 - Needs `python3`. The status line snippet above also needs `jq`.
 - Tried on Linux with Claude Code 2.1.350 and 2.1.351, and with `codex exec` on Codex 0.167.2, where the title and moniker were saved. Installing the plugin in Codex was checked from a local folder and from this repo; running it after a marketplace install has not been tried. An interactive Codex session, its approval prompt for writing to `~/.codex` and the title's appearance in the resume list have not been tried. macOS and Windows are untested.
 
