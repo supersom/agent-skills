@@ -77,7 +77,7 @@ Use a temporary config folder for every agent, never the real one, and never cop
 
 ## 5. Make the package the source
 
-Ask before this step. Install it for the user as anyone else would, then move the original skill folder to `retired-skills/` in the agent's config folder, so only one copy is live. Move its devlog to where the user keeps devlogs.
+Ask before this step. Install it for the user as anyone else would, then move the original skill folder to `retired-skills/` in the agent's config folder, so only one copy is live. Look for other copies of the skill's name in every folder an installed agent reads skills from (for example `~/.claude/skills`, `~/.agents/skills` and `~/.codex/skills`), and move those out too. A retired skill must not stay where an agent can load it, and `retired-skills/` itself must not be one of those folders. Move its devlog to where the user keeps devlogs.
 
 The agent's plugin list shows where the plugin is read from. If that is not the source folder, the installed copy goes stale: after an edit, raise the version and update the plugin.
 

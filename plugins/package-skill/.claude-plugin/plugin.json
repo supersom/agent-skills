@@ -1,6 +1,6 @@
 {
   "name": "package-skill",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn a skill built during a conversation into a distributable plugin for the agents you name, in a folder you choose.",
   "author": { "name": "supersom" },
   "license": "MIT"
