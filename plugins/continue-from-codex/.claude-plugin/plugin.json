@@ -1,0 +1,7 @@
+{
+  "name": "continue-from-codex",
+  "version": "0.1.0",
+  "description": "Recover context from earlier Codex CLI sessions on the current project, so the work can continue in another agent.",
+  "author": { "name": "supersom" },
+  "license": "MIT"
+}

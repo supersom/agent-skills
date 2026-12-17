@@ -14,6 +14,11 @@
       "name": "package-skill",
       "source": "./plugins/package-skill",
       "description": "Turn a skill built during a conversation into a distributable plugin for the agents you name."
+    },
+    {
+      "name": "continue-from-codex",
+      "source": "./plugins/continue-from-codex",
+      "description": "Recover context from earlier Codex CLI sessions on the current project."
     }
   ]
 }
